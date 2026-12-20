@@ -22,7 +22,7 @@ namespace Cdek\Actions {
         {
             $session = WC()->session;
 
-            if (is_null($session)) {
+            if (self::$mutex || is_null($session)) {
                 return;
             }
 
@@ -40,7 +40,7 @@ namespace Cdek\Actions {
 
             $shouldPay = $method->percentcod;
 
-            if (empty($shouldPay) || self::$mutex) {
+            if (empty($shouldPay)) {
                 return;
             }
 
